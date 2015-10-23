@@ -23,7 +23,7 @@ Cuando el comando termine podrá navegar en el explorador a su proyecto e ingres
 
 > Usuario: admin@admin.com
 
-> Contraseña admin
+> Contraseña: admin
 
 La plataforma ha sido instalada! No olvide cambiar los datos del usuario administrador creado por el instalador. Feliz programación!
 
