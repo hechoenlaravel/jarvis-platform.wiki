@@ -21,10 +21,9 @@ php artisan jplatform:install
 
 Cuando el comando termine podrá navegar en el explorador a su proyecto e ingresar con los siguientes datos.
 
-> admin@admin.com
+> Usuario: admin@admin.com
 
-> admin
+> Contraseña admin
 
 La plataforma ha sido instalada! No olvide cambiar los datos del usuario administrador creado por el instalador. Feliz programación!
-
 
