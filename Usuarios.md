@@ -61,6 +61,6 @@ La gran mayoría de las veces, deseamos bloquear la vista de una ruta basado en 
 'middleware' => ['acl:permission1,permission2']
 ```
 
-El parámetro es el permiso que se necesita para acceder a la ruta, puede definir varios permisos, si alguno de ellos no se cumple se abortará con un status 403.
+El parámetro es el permiso que se necesita para acceder a la ruta, puede definir varios permisos separándolos con coma (,), si alguno de ellos no se cumple se abortará con un status 403.
 
 Para mas métodos de restricción por favor visitar la documentación de [Entrust](https://github.com/Zizaco/entrust#checking-for-roles--permissions)
