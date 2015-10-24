@@ -55,12 +55,12 @@ URI_AFTER_LOGIN=/dashboard
 
 ## Restringir URLs con el ACL
 
-La gran mayoría de las veces, deseamos bloquear la vista de una ruta basado en el permiso que tenga o no el usuario o su rol, para eso Entrust nos da una forma super sencilla de hacerlo. En el service provider puede agregar estas restricciones de la siguiente forma:
+La gran mayoría de las veces, deseamos bloquear la vista de una ruta basado en el permiso que tenga o no el usuario o su rol, para eso Entrust nos da una forma super sencilla de hacerlo usando el middleware de la siguiente forma:
 
 ```php
-\Entrust::routeNeedsRoleOrPermission('users*', ['administrador-del-sistema'],['user-create', 'user-edit', 'user-delete', 'user-activate'], null, false);
+'middleware' => ['ability:admin|owner,create-post|edit-user,true']
 ```
 
-Esto verificará que el usuario pertenezca al grupo de `administrador-del-sistema` o que tenga alguno de los permisos en el tercer parámetro cuando acceda a cualquier ruta `users`. 
+El primer parámetro es el rol, el segundo los permisos y el tercero si debería cumplir con todos los permisos o no, en el caso del ejemplo el usuario debe ser admin o owner y tener permisos de create-post y edit-user. [Más info](https://github.com/Zizaco/entrust#middleware)
 
 Para mas métodos de restricción por favor visitar la documentación de [Entrust](https://github.com/Zizaco/entrust#checking-for-roles--permissions)
