@@ -12,4 +12,4 @@ php artisan module:make blog
 
 Esto creará todo el scafold del módulo blog.
 
-![](https://drive.google.com/file/d/0B715t9qm3Zbyc19JT1hRYTh1c3c/view?usp=sharing)
+![](https://goo.gl/photos/f4onubwBh3anycL6A)
