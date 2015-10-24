@@ -64,3 +64,23 @@ La gran mayoría de las veces, deseamos bloquear la vista de una ruta basado en 
 El parámetro es el permiso que se necesita para acceder a la ruta, puede definir varios permisos separándolos con coma (,), si alguno de ellos no se cumple se abortará con un status 403.
 
 Para mas métodos de restricción por favor visitar la documentación de [Entrust](https://github.com/Zizaco/entrust#checking-for-roles--permissions)
+
+## Verificar si un usuario o rol tiene permiso
+En varias de las interfaces necesitaremos verificar si un usuario tiene o no un permiso, para eso el modelo de `User` usa el trait que Entrust nos provee con dicha funcionalidad. Usaremos el método `can` para verificar que el usuario tiene un permiso, este método retorna un `true` si lo tiene y un `false` si no. Mire el siguiente ejemplo 
+
+```php
+$user = Auth::user();
+if($user->can('update-role')){
+    // aca es true
+}
+``` 
+
+Para verificar lo mismo pero sobre un rol, puede usar el modelo del `Rol` y verificar con el método `hasPermission` de la siguiente manera.
+
+```php
+$role = Role::find($id);
+if($role->hasPermission('update-role'))
+{
+    // aca en true
+}
+```
