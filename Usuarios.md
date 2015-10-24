@@ -75,10 +75,10 @@ if($user->can('update-role')){
 }
 ``` 
 
-Para verificar lo mismo pero sobre un rol, puede usar el modelo del `Rol` y verificar con el método `hasPermission` de la siguiente manera.
+Para verificar lo mismo pero sobre un rol, puede usar el modelo del `Modules\Users\Entities\Role` y verificar con el método `hasPermission` de la siguiente manera.
 
 ```php
-$role = Role::find($id);
+$role = \Modules\Users\Entities\Role::find($id);
 if($role->hasPermission('update-role'))
 {
     // aca en true
