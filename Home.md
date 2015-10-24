@@ -7,3 +7,4 @@ Jarvis Platform es un Starter Kit para realizar aplicaciones en Laravel 5.1. La 
 Jarvis Platform le dará la base para que inicie su siguiente proyecto con Laravel 5.1 y el famoso y bien recibido [AdminLTE](https://almsaeedstudio.com/)
 
 * [Instalación](https://github.com/hechoenlaravel/jarvis-platform/wiki/Instalaci%C3%B3n)
+* [Módulos](https://github.com/hechoenlaravel/jarvis-platform/wiki/M%C3%B3dulos)
