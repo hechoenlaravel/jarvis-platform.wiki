@@ -45,3 +45,22 @@ Una vez creamos el rol y los permisos, podremos asignar el permiso al rol usando
 $admin->attachPermissions([$create]);
 ``` 
 
+## Re dirección después del login
+
+Una vez se hace el login, el módulo buscará en la variable ambiente el URI donde debe re direccionar. Si desea cambiar el URI por defecto que es `dashboard` cambie el valor de `URI_AFTER_LOGIN` en su archivo `.env` como se muestra a continuación.
+
+```bash
+URI_AFTER_LOGIN=/dashboard
+```
+
+## Restringir URLs con el ACL
+
+La gran mayoría de las veces, deseamos bloquear la vista de una ruta basado en el permiso que tenga o no el usuario o su rol, para eso Entrust nos da una forma super sencilla de hacerlo. En el service provider puede agregar estas restricciones de la siguiente forma:
+
+```php
+\Entrust::routeNeedsRoleOrPermission('users*', ['administrador-del-sistema'],['user-create', 'user-edit', 'user-delete', 'user-activate'], null, false);
+```
+
+Esto verificará que el usuario pertenezca al grupo de `administrador-del-sistema` o que tenga alguno de los permisos en el tercer parámetro cuando acceda a cualquier ruta `users`. 
+
+Para mas métodos de restricción por favor visitar la documentación de [Entrust](https://github.com/Zizaco/entrust#checking-for-roles--permissions)
