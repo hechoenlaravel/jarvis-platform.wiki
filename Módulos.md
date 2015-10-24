@@ -11,3 +11,5 @@ php artisan module:make users
 ```
 
 Esto creará todo el scafold del módulo users.
+
+![](http://hechoenlaravel.com/filemanager/userfiles/platform/estructura_modulo.png)
