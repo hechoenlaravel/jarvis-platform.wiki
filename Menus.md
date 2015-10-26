@@ -47,3 +47,22 @@ $menuConfig->whereTitle('Configuración', function($sub){
 ```
 Noten que ahí cualquier request que sea `config/users*` se usará para que ese item quede seleccionado.
 
+## Integración con ACL
+Casi siempre necesitamos que los items del menú estén disponibles de acuerdo a los permisos que tiene el usuario, para eso podemos usar el método `hideWhen` sobre el item que recibe un `clousure` como parámetro y espera que retorne un `bool` donde true es que se muestra y false que no. Ejemplo:
+
+```php
+$menu = MenuPing::instance('sidebar');
+$menu->route('users.index', 'Usuarios', [], 2, ['icon' => 'fa fa-users', 'active' => function(){
+    $request = app('Illuminate\Http\Request');
+    return $request->is('users*');
+}])->hideWhen(function(){
+    if(Auth::user()->ability('administrador-del-sistema', 'user-create,user-edit,user-delete,user-activate'))
+    {
+       return false;
+    }
+    return true;
+});
+```
+En ese caso si el usuario pertenece al grupo `administrador-del-sistema` o tiene alguno de los permisos `user-create,user-edit,user-delete,user-activate` retornamos `false` lo que le dice al menú que no debe ocultarlo, de lo contrario retornamos true para que si lo oculte.
+
+Para mas información visitar [https://sky.pingpong-labs.com/docs/2.1/menus](https://sky.pingpong-labs.com/docs/2.1/menus) 
