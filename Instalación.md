@@ -2,7 +2,7 @@ Para instalar Jarvis Platform puede usar el comando composer create-project así
 
 
 ```bash
-composer create-project hechoenlaravel/jarvis-platform nombre-de-su-proyecto --prefer-dist --stability="dev"
+composer create-project hechoenlaravel/jarvis-platform nombre-de-su-proyecto --prefer-dist --stability=dev
 ```
 
 Esto clonará el proyecto en su maquina e instalará las dependencias del mismo. Una vez el comando termine de correr, verifique que se halla copiado el archivo `.env-example` en `.env`. Si por algún motivo no se copió, por favor hágalo manualmente.
