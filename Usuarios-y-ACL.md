@@ -84,3 +84,7 @@ if($role->hasPermission('update-role'))
     // aca en true
 }
 ```
+
+## Campos de perfil
+
+Si va al menu configuraciones y abre el link de usuarios, verá que se abre la ventana de configuración del módulo usuarios, en este encontrará una sección para agregar, editar, eliminar los campos del perfil del usuario. A medida que se agreguen tipos de campo al core, estos estarán disponibles para su uso acá.
