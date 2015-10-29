@@ -51,3 +51,30 @@ class TotalUsersWidget {
 
 }
 ```
+
+## Renderizar un grupo de Widgets
+Para renderizar los widgets registrados en un grupo, debe obtener una instancia de la clase `app.widgets` usando el contenedor de laravel y llamar el método `getWidgets($group)` pasando como parámetro el nombre del grupo que desea renderizar. A continuación el ejemplo usado en el módulo para mostrar los widgets en el grupo `demo`
+
+```php
+<?php namespace Modules\Dashboard\Http\Controllers;
+
+use Pingpong\Modules\Routing\Controller;
+
+class DashboardController extends Controller {
+	
+	public function index()
+	{
+        $widgets = app('app.widgets');
+		return view('dashboard::index')->with('widgets', $widgets->getWidgets('demo'));
+	}
+	
+}
+```
+
+Y en la vista: 
+
+```html
+<div class="row">
+    {!! $widgets !!}
+</div>
+```
