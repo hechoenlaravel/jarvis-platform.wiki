@@ -33,7 +33,8 @@ Cuando creamos menús usualmente necesitamos que el item quede en un estado acti
 ```php
 $menuConfig = MenuPing::instance('config');
 $menuConfig->whereTitle('Configuración', function($sub){
-    /** en este caso los parámetros son
+    /** 
+    * En este caso los parámetros son
     * 1. Nombre de la ruta
     * 2. Texto del menu
     * 3. Parámetros para la ruta
@@ -41,9 +42,10 @@ $menuConfig->whereTitle('Configuración', function($sub){
     * 5. Arreglo de parámetros entre ellos active con el clousure.
     **/
     $sub->route('users.config', 'Usuarios', [], 1, ['active' => function(){
-    $request = app('Illuminate\Http\Request');
-    return $request->is('config/users*');
-}]);
+        $request = app('Illuminate\Http\Request');
+        return $request->is('config/users*');
+    }]);
+});
 ```
 Noten que ahí cualquier request que sea `config/users*` se usará para que ese item quede seleccionado.
 
@@ -53,15 +55,15 @@ Casi siempre necesitamos que los items del menú estén disponibles de acuerdo a
 ```php
 $menu = MenuPing::instance('sidebar');
 $menu->route('users.index', 'Usuarios', [], 2, ['icon' => 'fa fa-users', 'active' => function(){
-    $request = app('Illuminate\Http\Request');
-    return $request->is('users*');
-}])->hideWhen(function(){
-    if(Auth::user()->ability('administrador-del-sistema', 'user-create,user-edit,user-delete,user-activate'))
-    {
-       return false;
-    }
+        $request = app('Illuminate\Http\Request');
+        return $request->is('users*');
+    }])->hideWhen(function(){
+        if(Auth::user()->ability('administrador-del-sistema', 'user-create,user-edit,user-delete,user-activate'))
+        {
+           return false;
+        }
     return true;
-});
+    });
 ```
 En ese caso si el usuario pertenece al grupo `administrador-del-sistema` o tiene alguno de los permisos `user-create,user-edit,user-delete,user-activate` retornamos `false` lo que le dice al menú que no debe ocultarlo, de lo contrario retornamos true para que si lo oculte.
 
