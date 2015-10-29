@@ -14,4 +14,4 @@ Jarvis Platform le dará la base para que inicie su siguiente proyecto con Larav
     * [Módulo Dashboard](https://github.com/hechoenlaravel/jarvis-platform/wiki/Dashboard)
 
 ## DEMO
-Para acceder al demo de la plataforma ingrese a la URL [http://jplatform.hechoenlaravel.com/](http://jplatform.hechoenlaravel.com/) usando como usuario `admin@admin.com` y contraseña `admin` 
+Para acceder al demo de la plataforma ingrese a la URL [http://jplatform.hechoenlaravel.com/](http://jplatform.hechoenlaravel.com/) usando como usuario `admin@admin.com` y contraseña `admin123` 
