@@ -7,11 +7,11 @@ Jarvis Platform es un Starter Kit para realizar aplicaciones en Laravel 5.1. La 
 Jarvis Platform le dará la base para que inicie su siguiente proyecto con Laravel 5.1 y el famoso y bien recibido [AdminLTE](https://almsaeedstudio.com/)
 
 * [Instalación](https://github.com/hechoenlaravel/jarvis-platform/wiki/Instalaci%C3%B3n)
-* [Módulos](https://github.com/hechoenlaravel/jarvis-platform/wiki/M%C3%B3dulos)
-    * [Módulo Usuarios y ACL](https://github.com/hechoenlaravel/jarvis-platform/wiki/Usuarios-y-ACL)
 * [Menú](https://github.com/hechoenlaravel/jarvis-platform/wiki/Menus)
 * [Notificaciones en al App](https://github.com/hechoenlaravel/jarvis-platform/wiki/Notificaciones-en-el-App)
-
+* [Módulos](https://github.com/hechoenlaravel/jarvis-platform/wiki/M%C3%B3dulos)
+    * [Módulo Usuarios y ACL](https://github.com/hechoenlaravel/jarvis-platform/wiki/Usuarios-y-ACL)
+    * [Módulo Dashboard](https://github.com/hechoenlaravel/jarvis-platform/wiki/Dashboard)
 
 ## DEMO
 Para acceder al demo de la plataforma ingrese a la URL [http://jplatform.hechoenlaravel.com/](http://jplatform.hechoenlaravel.com/) usando como usuario `admin@admin.com` y contraseña `admin` 
