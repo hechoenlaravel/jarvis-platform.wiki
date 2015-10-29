@@ -32,3 +32,5 @@ Class MyClass {
     }
 }
 ```
+ ## Eventos
+Se disparan 2 eventos cuando un usuario interactúa con la notificación. Si es lectura por primera vez se dispara `Hechoenlaravel\JarvisFoundation\Notifications\SendAppNotification\Events\NotificationWasReaded`, en caso de que ya no sea la primera vez solo se dispara `Hechoenlaravel\JarvisFoundation\Notifications\SendAppNotification\Events\NotificationWasOpened`, tenga en cuenta que en los 2 casos este último evento se dispara.
