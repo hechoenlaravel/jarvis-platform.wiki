@@ -56,3 +56,42 @@ Veamos que necesita el arregle `$data`.
 * **slug** : Nombre amigable de la entidad en formato slug, tenga en cuenta que este nombre es el que se utilizará para crear la tabla o hacer referencia a ella, junto con su prefijo. 
 * **locked** : Si se pasa un 1 o true la entidad estará bloqueada para edición en una eventual interfaz gráfica para administración de entidades.
 * **create_table** : Se usa para saber si Jarvis Platform debe o no crear la tabla en la DB, en este caso como tenemos la migración no es necesario que se cree una tabla, por eso se entrega como 0
+
+Una vez tenemos la entidad creada podremos agregar campos a la misma ya sea desde el comando que Jarvis Platform da para eso o desde una interfaz gráfica que veremos mas adelante.
+
+## Creando Campos para esta entidad
+Una vez mas Jarvis Platform nos da un método en el mismo trait que nos permite agregar campos a esta entidad. Veamos el siguiente ejemplo:
+
+```php
+use Hechoenlaravel\JarvisFoundation\Traits\EntityManager;
+
+class FieldsGenerator
+{
+
+    use EntityManager;
+
+    /**
+     * Create the users entity
+     * @return mixed
+     */
+    public function createUsersFields($entity)
+    {
+        $data = [
+            'entity_id' => $entity->id,
+            'name' => 'address',
+            'description' => 'field Description',
+            'slug' => 'address',
+            'locked' => 1,
+            'create_field' => 1,
+            'type' => 'text',
+            'options' => [
+                'foo' => 'bar'
+            ],
+            'order' => 1
+        ];
+        $entity = $this->generateField($data);
+
+        return $entity;
+    }
+}
+```
