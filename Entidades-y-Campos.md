@@ -50,9 +50,9 @@ class EntitiesGenerator
 }
 ```
 Veamos que necesita el arregle `$data`.
-* namespace : Es el nombre de espacio virtual de la entidad, para evitar colisiones, esto se traduce como el prefijo de la tabla en la DB
-* name : El nombre de la entidad, estamos pasando el `key` para usar el helper de `trans` y así obtener el nombre de la entidad desde los archivos de lenguaje.
-* description : Descripción de la entidad, también se trae desde los archivos de lenguaje.
-* slug : Nombre amigable de la entidad en formato slug, tenga en cuenta que este nombre es el que se utilizará para crear la tabla o hacer referencia a ella, junto con su prefijo. 
-* locked : Si se pasa un 1 o true la entidad estará bloqueada para edición en una eventual interfaz gráfica para administración de entidades.
-* create_table : Se usa para saber si Jarvis Platform debe o no crear la tabla en la DB, en este caso como tenemos la migración no es necesario que se cree una tabla, por eso se entrega como 0
+* **namespace** : Es el nombre de espacio virtual de la entidad, para evitar colisiones, esto se traduce como el prefijo de la tabla en la DB
+* **name** : El nombre de la entidad, estamos pasando el `key` para usar el helper de `trans` y así obtener el nombre de la entidad desde los archivos de lenguaje.
+* **description** : Descripción de la entidad, también se trae desde los archivos de lenguaje.
+* **slug** : Nombre amigable de la entidad en formato slug, tenga en cuenta que este nombre es el que se utilizará para crear la tabla o hacer referencia a ella, junto con su prefijo. 
+* **locked** : Si se pasa un 1 o true la entidad estará bloqueada para edición en una eventual interfaz gráfica para administración de entidades.
+* **create_table** : Se usa para saber si Jarvis Platform debe o no crear la tabla en la DB, en este caso como tenemos la migración no es necesario que se cree una tabla, por eso se entrega como 0
