@@ -49,7 +49,7 @@ class EntitiesGenerator
     }
 }
 ```
-Veamos que necesita el arregle `$data`.
+Veamos que necesita el arreglo `$data`.
 * **namespace** : Es el nombre de espacio virtual de la entidad, para evitar colisiones, esto se traduce como el prefijo de la tabla en la DB
 * **name** : El nombre de la entidad, estamos pasando el `key` para usar el helper de `trans` y así obtener el nombre de la entidad desde los archivos de lenguaje.
 * **description** : Descripción de la entidad, también se trae desde los archivos de lenguaje.
@@ -71,7 +71,7 @@ class FieldsGenerator
     use EntityManager;
 
     /**
-     * Create the users entity
+     * Create the fields
      * @return mixed
      */
     public function createUsersFields($entity)
