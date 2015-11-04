@@ -18,7 +18,7 @@ Esa es la forma mas sencilla de agregar un item al menú.
 Si queremos hacer un item que sea dropdown con varias opciones, podemos usar el método dropdown de la siguiente manera:
 
 ```php
-$menuUser = MenuPing::instance('userMenu');
+$menuUser = MenuPing::instance('sidebarMenu');
 $menuUser->dropdown('Menu de Usuario', function ($sub) {
     $sub->url('me/edit', 'Editar Perfil', ['icon' => 'fa fa-user']);
     $sub->divider();
