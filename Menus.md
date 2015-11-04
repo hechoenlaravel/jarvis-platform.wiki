@@ -1,4 +1,4 @@
-Jarvis Platform utiliza [Pingpong Menus](https://sky.pingpong-labs.com/docs/2.1/menus) para administrar los menús de la aplicación. Por defecto utilizamos 4 secciones o espacios de menú. El Sidebar, configuración, navbar y menú de usuario.
+Jarvis Platform utiliza [Pingpong Menus](https://sky.pingpong-labs.com/docs/2.1/menus) para administrar los menús de la aplicación. Por defecto utilizamos 2 secciones o espacios de menú en el sidebar. Uno para configuración y el sidebar normal.
 
 ## Agregando un Item al menu
 
