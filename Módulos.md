@@ -10,9 +10,7 @@ Lo mas recomendable para crear un módulo es hacerlo como paquete a parte de la 
 php artisan module:make users
 ```
 
-Esto creará todo el scafold del módulo users.
-
-![](http://hechoenlaravel.com/filemanager/userfiles/platform/estructura_modulo.png)
+Esto creará todo el scaffold del módulo users.
 
 ## Service Provider
 
