@@ -12,6 +12,9 @@ php artisan module:make users
 
 Esto creará todo el scaffold del módulo users.
 
+## Tenga en cuenta
+Tenga en cuenta que la carpeta modules esta ignorada en el control de versiones. Esto para poder manejar los módulos de forma independiente en sus propios repositorios. Si usa esta forma para crear sus módulos, lo mejor es que agregue la ruta del modulo al control del versiones y agregue el path al autoload psr-4 de su proyecto.
+
 ## Service Provider
 
 Cada módulo tiene un Service provider que se declara en el archivo `module.json` que se crea con el módulo. Este service provider será cargado automáticamente y es acá donde podrá registrar cualquier cosa que necesite como menus o cualquier otro `bind`
