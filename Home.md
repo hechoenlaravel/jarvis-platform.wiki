@@ -12,3 +12,9 @@ Jarvis Platform le dará la base para que inicie su siguiente proyecto con Larav
 * [Módulos](https://github.com/hechoenlaravel/jarvis-platform/wiki/M%C3%B3dulos)
     * [Módulo Usuarios y ACL](https://github.com/hechoenlaravel/jarvis-platform/wiki/Usuarios-y-ACL)
     * [Módulo Dashboard](https://github.com/hechoenlaravel/jarvis-platform/wiki/Dashboard)
+
+# Demo
+
+Para ver un demo de Jarvis Platform puede ingresar a este repositorio y ahi encontrará la información de la URL y los datos de acceso.
+
+[https://github.com/hechoenlaravel/jarvis-platform-demo#datos-de-ingreso-al-demo](https://github.com/hechoenlaravel/jarvis-platform-demo#datos-de-ingreso-al-demo)
