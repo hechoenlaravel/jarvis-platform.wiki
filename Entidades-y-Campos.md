@@ -6,7 +6,7 @@ Lo primero que necesitamos es crear una entidad, si usted tiene una migración p
 Para ilustrar esto de una forma mas sencilla y tangible, vamos a usar el módulo de usuarios de Jarvis Platform. Lo primero que hicimos fue crear una migración para la tabla de users.
 
 ```php
-Schema::create('app_users', function (Blueprint $table) {
+Schema::create('users', function (Blueprint $table) {
     $table->increments('id');
     $table->string('name');
     $table->string('uuid')->index()->unique();
@@ -41,7 +41,8 @@ class EntitiesGenerator
             'description' => 'users:entity.users.description',
             'slug' => 'users',
             'locked' => 1,
-            'create_table' => 0
+            'create_table' => 0,
+            'table_name' => 'users'
         ];
         $entity = $this->generateEntity($data);
 
@@ -56,6 +57,7 @@ Veamos que necesita el arreglo `$data`.
 * **slug** : Nombre amigable de la entidad en formato slug, tenga en cuenta que este nombre es el que se utilizará para crear la tabla o hacer referencia a ella, junto con su prefijo. 
 * **locked** : Si se pasa un 1 o true la entidad estará bloqueada para edición en una eventual interfaz gráfica para administración de entidades.
 * **create_table** : Se usa para saber si Jarvis Platform debe o no crear la tabla en la DB, en este caso como tenemos la migración no es necesario que se cree una tabla, por eso se entrega como 0
+* **table_name** : Si te pasa este parámetro, se usará el nombre arbitrario de la tabla indicado y no se generará automáticamente.
 
 Una vez tenemos la entidad creada podremos agregar campos a la misma ya sea desde el comando que Jarvis Platform da para eso o desde una interfaz gráfica que veremos mas adelante.
 
