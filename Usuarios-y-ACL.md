@@ -6,7 +6,7 @@ En el menú, encontrará un enlace que le mostrará el listado de usuarios, acá
 
 ## Roles y permisos
 
-Para la administración de roles y permisos se utiliza [Entrust](https://github.com/Zizaco/entrust) el cual nos da varias posibilidades para proteger secciones de la aplicación. Por defecto se crea un rol de administrador quien tiene acceso a todo el módulo de usuarios y sus acciones. 
+Para la administración de roles y permisos se utiliza [Laravel Permission](https://github.com/spatie/laravel-permission) el cual nos da varias posibilidades para proteger secciones de la aplicación. Por defecto se crea un rol de administrador quien tiene acceso a todo el módulo de usuarios y sus acciones. 
 
 Puede administrar roles y permisos usando la opción de `configuración/roles y permisos`. podrá crear roles y administrar sus permisos.
 
@@ -19,8 +19,8 @@ Como parte del proceso de instalación de su módulo, puede tener la necesidad d
 use Modules\Users\Entities\Role;
 
 $admin = Role::create([
-        'display_name' => 'Administrador del sistema',
-        'description' => 'Administrador general del sistema'
+        'name' => 'Administrador del sistema'
+        'module' => 'users'
     ]);
 ```
 
@@ -28,9 +28,7 @@ Para el caso de permisos, puede usar el Modelo `Modules\Users\Entities\Permissio
 
 ```php
 $create = Permission::create([
-        'name' => 'user-create',
-        'display_name' => 'Crear Usuarios',
-        'description' => 'Crea usuarios en el sistema',
+        'name' => 'Listar usuarios',
         'module' => 'users'
     ]);
 ```
@@ -39,10 +37,10 @@ El índice `module` hace referencia al `alias` del módulo que se encuentra en `
 
 ## Asignando Permisos a un Rol
 
-Una vez creamos el rol y los permisos, podremos asignar el permiso al rol usando el método `attachPermissions` del modelo `Role` como se muestra a continuación.
+Una vez creamos el rol y los permisos, podremos asignar el permiso al rol usando el método `givePermissionTo` del modelo `Role` como se muestra a continuación.
 
 ```php
-$admin->attachPermissions([$create]);
+$admin->givePermissionTo([$create]);
 ``` 
 
 ## Re dirección después del login
@@ -63,14 +61,12 @@ La gran mayoría de las veces, deseamos bloquear la vista de una ruta basado en 
 
 El parámetro es el permiso que se necesita para acceder a la ruta, puede definir varios permisos separándolos con coma (,), si alguno de ellos no se cumple se abortará con un status 403.
 
-Para mas métodos de restricción por favor visitar la documentación de [Entrust](https://github.com/Zizaco/entrust#checking-for-roles--permissions)
-
 ## Verificar si un usuario o rol tiene permiso
-En varias de las interfaces necesitaremos verificar si un usuario tiene o no un permiso, para eso el modelo de `User` usa el trait que Entrust nos provee con dicha funcionalidad. Usaremos el método `can` para verificar que el usuario tiene un permiso, este método retorna un `true` si lo tiene y un `false` si no. Mire el siguiente ejemplo 
+En varias de las interfaces necesitaremos verificar si un usuario tiene o no un permiso, para eso el modelo de `User` usa el trait que Laravel Permission nos provee con dicha funcionalidad. Usaremos el método `can` o `hasPermissionTo` para verificar que el usuario tiene un permiso, este método retorna un `true` si lo tiene y un `false` si no. Mire el siguiente ejemplo 
 
 ```php
 $user = Auth::user();
-if($user->can('update-role')){
+if($user->hasPermissionTo('Listar Usuarios')){
     // aca es true
 }
 ``` 
@@ -79,7 +75,7 @@ Para verificar lo mismo pero sobre un rol, puede usar el modelo del `Modules\Use
 
 ```php
 $role = \Modules\Users\Entities\Role::find($id);
-if($role->hasPermission('update-role'))
+if($role->hasPermissionTo('Listar Usuarios'))
 {
     // aca en true
 }
