@@ -11,4 +11,3 @@ Jarvis Platform le dará la base para que inicie su siguiente proyecto con Larav
 * [Notificaciones en el App](https://github.com/hechoenlaravel/jarvis-platform/wiki/Notificaciones-en-el-App)
 * [Módulos](https://github.com/hechoenlaravel/jarvis-platform/wiki/M%C3%B3dulos)
     * [Módulo Usuarios y ACL](https://github.com/hechoenlaravel/jarvis-platform/wiki/Usuarios-y-ACL)
-    * [Módulo Dashboard](https://github.com/hechoenlaravel/jarvis-platform/wiki/Dashboard)
