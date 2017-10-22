@@ -1,4 +1,4 @@
-Jarvis Platform utiliza [Pingpong Modules](https://sky.pingpong-labs.com/docs/2.1/modules) para manejar una estructura modular. La ventaja de esto es que podemos crear módulos para la aplicación y compartirlos entre instalaciones.
+Jarvis Platform utiliza [Laravel Modules](https://github.com/nWidart/laravel-modules) para manejar una estructura modular. La ventaja de esto es que podemos crear módulos para la aplicación y compartirlos entre instalaciones.
 
 Por defecto Jarvis Platform trae un módulo de usuarios y permisos que explicaremos en otra sección.
 
@@ -77,4 +77,4 @@ En muy importante agregar una propiedad mas a ese objeto `"display_name": "Usuar
 }
 ```
 
-Para más información sobre como funciona el componente de módulos, por favor consultar su [documentación oficial](https://github.com/hechoenlaravel/jarvis-platform/wiki/M%C3%B3dulos)
+Para más información sobre como funciona el componente de módulos, por favor consultar su [documentación oficial](https://github.com/nWidart/laravel-modules)
